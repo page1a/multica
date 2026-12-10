@@ -33,6 +33,10 @@ type AppConfig struct {
 	// instead of an email verification code. Omitted when false so official
 	// cloud and default self-host responses keep their previous shape.
 	PasswordAuth bool `json:"password_auth,omitempty"`
+	// AllowPrivateCliCallback mirrors ALLOW_PRIVATE_CLI_CALLBACK so self-hosted
+	// deployments on a private LAN can explicitly opt in to RFC 1918 IPv4 CLI
+	// callbacks. Omitted when false so loopback-only remains the safe default.
+	AllowPrivateCliCallback bool `json:"allow_private_cli_callback,omitempty"`
 	// WorkspaceCreationDisabled mirrors the server-side
 	// DISABLE_WORKSPACE_CREATION env var so the UI can hide every
 	// "Create workspace" affordance on self-hosted instances. Omitted
@@ -145,6 +149,7 @@ func (h *Handler) GetConfig(w http.ResponseWriter, r *http.Request) {
 		IssueBatchOpsSupported:             true,
 		AllowSignup:                        os.Getenv("ALLOW_SIGNUP") != "false",
 		GoogleClientID:                     os.Getenv("GOOGLE_CLIENT_ID"),
+		AllowPrivateCliCallback:            os.Getenv("ALLOW_PRIVATE_CLI_CALLBACK") == "true",
 		WorkspaceCreationDisabled:          os.Getenv("DISABLE_WORKSPACE_CREATION") == "true",
 	}
 	if _, ok := passwordAuthConfigured(); ok {
