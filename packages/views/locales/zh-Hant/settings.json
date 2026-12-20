@@ -198,6 +198,10 @@
       "quick": "AI 代理建立",
       "manual": "手動建立",
       "unsupported": "AI 代理建立時不支援此欄位"
+    },
+    "auto_fold_agent_handoffs": {
+      "title": "預設折疊小隊內部過程評論",
+      "hint": "預設折疊任務評論區中智能體之間的內部交接評論；討論首則、提及成員、決策提問、執行中或失敗紀錄以及最終結論保持展開。"
     }
   },
   "appearance": {
@@ -1653,6 +1657,7 @@
       "restarting": "正在重啟守護程序",
       "restarting_description": "執行時將在幾秒後恢復線上。",
       "view_logs": "檢視日誌",
+      "start_local": "啟動本機守護程序",
       "managed_externally": "由應用外部管理",
       "restart": "重啟",
       "stop": "停止",

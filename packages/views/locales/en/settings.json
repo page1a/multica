@@ -199,6 +199,10 @@
       "quick": "Create with agent",
       "manual": "Manual create",
       "unsupported": "Not available when creating with an agent"
+    },
+    "auto_fold_agent_handoffs": {
+      "title": "Fold internal squad handoffs",
+      "hint": "Collapse intermediate agent-to-agent handoffs in issue timelines. The opening comment, @mentions of people, questions, active or failed runs, and final replies stay expanded."
     }
   },
   "appearance": {
@@ -1665,6 +1669,7 @@
       "restarting": "Restarting daemon",
       "restarting_description": "Runtimes will be back online in a few seconds.",
       "view_logs": "View logs",
+      "start_local": "Start local daemon",
       "managed_externally": "Managed outside the app",
       "restart": "Restart",
       "stop": "Stop",

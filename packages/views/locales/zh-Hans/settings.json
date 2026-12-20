@@ -198,6 +198,10 @@
       "quick": "智能体创建",
       "manual": "手动创建",
       "unsupported": "智能体创建时不支持此字段"
+    },
+    "auto_fold_agent_handoffs": {
+      "title": "默认折叠小队内部过程评论",
+      "hint": "默认折叠任务评论区中智能体之间的中间交接评论；讨论首条、提及成员、决策提问、运行中或失败记录以及最终结论保持展开。"
     }
   },
   "appearance": {
@@ -1653,6 +1657,7 @@
       "restarting": "正在重启守护进程",
       "restarting_description": "运行时将在几秒后恢复在线。",
       "view_logs": "查看日志",
+      "start_local": "启动本地守护进程",
       "managed_externally": "由应用外部管理",
       "restart": "重启",
       "stop": "停止",
