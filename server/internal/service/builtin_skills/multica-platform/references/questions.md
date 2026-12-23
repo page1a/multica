@@ -21,13 +21,23 @@ multica issue question ask <issue-id> --file questions.json --content-file why.m
 
 - 1–4 related questions per card, 2–6 options each; `type` is `single`
   (default) or `multiple`; `allow_other` (default true) offers a written
-  answer. `--help` has the full rules.
-- Ask under the same `--parent` your reply would use. A comment-triggered run
-  asks under its trigger comment.
+  answer. Question ids are unique on the card and option ids unique within
+  their question: 1–64 ASCII letters, digits, `_`, `.` or `-`, starting with a
+  letter or digit. `--help` has the full rules.
+- Ask under the same `--parent` your reply in that thread would use. A
+  comment-triggered run asks under its trigger comment; a run that answers
+  several threads asks under the `--parent` listed for that thread.
 - Finish what doesn't depend on the answer first and summarize it in
   `--content-file`.
-- The question is your reply for that thread. End the turn after it succeeds:
-  no second comment there, no status change, no waiting or polling.
+- Everyone you @mention in `--content-file` gets the card in their inbox. When
+  the choice belongs to a particular person, mention them, above all in a run an
+  autopilot started, which has no person waiting for it. Without a mention the
+  card goes to the author of the comment you reply to, then whoever asked for
+  the work, then the issue's member assignee or creator.
+- The question is your reply for that thread. End the turn after it succeeds
+  and, in a run that answers several threads, every other thread has its reply
+  in the listed order: no second comment in that thread, no status change, no
+  waiting or polling.
 - The answer arrives as the person's reply directly under the question and
   starts your next run. It names each question title and the chosen option
   labels and ids (`- Current filter (`filtered`)`), or `- Other: ...` for a
