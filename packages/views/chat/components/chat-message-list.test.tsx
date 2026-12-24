@@ -2227,7 +2227,9 @@ describe("ChatMessageList FailureBubble Retry task matching (U4)", () => {
     const retryBtn = screen.getByRole("button", { name: enChat.message_list.retry_action });
     fireEvent.click(retryBtn);
     expect(onResendMessage).toHaveBeenCalledTimes(1);
-    expect(onResendMessage).toHaveBeenCalledWith("Check staging logs");
+    expect(onResendMessage).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "u-2", content: "Check staging logs" }),
+    );
   });
 
   const makeTestWakeup = (overrides: Partial<import("@multica/core/types").ChatWakeup>): import("@multica/core/types").ChatWakeup => ({
@@ -2440,7 +2442,9 @@ describe("ChatMessageList FailureBubble Retry task matching (U4)", () => {
     });
 
     fireEvent.click(screen.getByRole("button", { name: enChat.message_list.retry_action }));
-    expect(onResendMessage).toHaveBeenCalledWith("Inspect flaky retry");
+    expect(onResendMessage).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "u-auto", content: "Inspect flaky retry" }),
+    );
 
     fireEvent.click(screen.getByRole("button", { name: enChat.message_list.retry_report }));
     expect(onRetryWakeup).toHaveBeenCalledWith("wk-auto");
@@ -2560,7 +2564,9 @@ describe("ChatMessageList FailureBubble Retry task matching (U4)", () => {
       name: enChat.message_list.retry_fresh_context,
     });
     fireEvent.click(retryFreshBtn);
-    expect(onResendMessage).toHaveBeenCalledWith("Summarize all project blockers");
+    expect(onResendMessage).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "u-proj-ctx", content: "Summarize all project blockers" }),
+    );
   });
 
   it("treats cleanup_unconfirmed and cleanup_blocked as non-retryable action blockers (MUL-11898)", () => {
@@ -2805,5 +2811,44 @@ describe("UserMessageBubble steer pending state and media layout (U2/U3)", () =>
     );
     expect(liveStatus).not.toBeNull();
     expect(liveStatus).toHaveTextContent(enChat.status_pill.stages.typing);
+  });
+
+  it("renders canonical context-compacted project_notice as a localized hairline divider (MUL-11913)", () => {
+    render(
+      <TooltipProvider>
+        <I18nProvider locale="en" resources={TEST_RESOURCES}>
+          <QueryClientProvider client={new QueryClient()}>
+            <ChatMessageList
+              messages={[
+                {
+                  id: "n-compact-1",
+                  chat_session_id: "s1",
+                  role: "assistant",
+                  content: "Earlier context organized",
+                  task_id: null,
+                  message_kind: "project_notice",
+                  created_at: "2026-12-22T22:00:00Z",
+                },
+                {
+                  id: "n-swap-1",
+                  chat_session_id: "s1",
+                  role: "assistant",
+                  content: "Switched Lead Agent to Emacs.",
+                  task_id: null,
+                  message_kind: "project_notice",
+                  created_at: "2026-12-22T22:01:00Z",
+                },
+              ]}
+              pendingTask={null}
+              availability="online"
+            />
+          </QueryClientProvider>
+        </I18nProvider>
+      </TooltipProvider>,
+    );
+
+    const divider = screen.getByTestId("project-chat-context-compacted");
+    expect(divider).toHaveTextContent(enChat.message_list.context_compacted_notice);
+    expect(screen.getByTestId("project-chat-notice")).toHaveTextContent("Switched Lead Agent to Emacs.");
   });
 });
